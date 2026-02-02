@@ -1,4 +1,4 @@
-import { render, screen, cleanup } from '@testing-library/react'
+import { render, screen, cleanup, fireEvent } from '@testing-library/react'
 import { describe, it, expect, afterEach } from 'vitest'
 import Avatar from './Avatar'
 
@@ -49,5 +49,38 @@ describe('Avatar', () => {
     render(<Avatar name="X" />)
     const avatar = screen.getByText('X')
     expect(avatar).toBeInTheDocument()
+  })
+
+  it('renders image when src is provided', () => {
+    render(<Avatar name="John Doe" src="https://example.com/avatar.jpg" />)
+    const img = screen.getByRole('img')
+    expect(img).toBeInTheDocument()
+    expect(img).toHaveAttribute('src', 'https://example.com/avatar.jpg')
+  })
+
+  it('uses name as default alt text for image', () => {
+    render(<Avatar name="John Doe" src="https://example.com/avatar.jpg" />)
+    const img = screen.getByRole('img')
+    expect(img).toHaveAttribute('alt', 'John Doe')
+  })
+
+  it('uses custom alt text when provided', () => {
+    render(<Avatar name="John Doe" src="https://example.com/avatar.jpg" alt="Profile picture" />)
+    const img = screen.getByRole('img')
+    expect(img).toHaveAttribute('alt', 'Profile picture')
+  })
+
+  it('falls back to initials when image fails to load', () => {
+    render(<Avatar name="John Doe" src="https://example.com/invalid.jpg" />)
+    const img = screen.getByRole('img')
+    fireEvent.error(img)
+    const avatar = screen.getByText('J')
+    expect(avatar).toBeInTheDocument()
+  })
+
+  it('applies size classes to image', () => {
+    render(<Avatar name="John Doe" src="https://example.com/avatar.jpg" size="lg" />)
+    const img = screen.getByRole('img')
+    expect(img).toHaveClass('w-12', 'h-12')
   })
 })

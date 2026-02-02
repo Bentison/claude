@@ -4,12 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Development Commands
 
-- `npm run dev` - Start development server with Turbopack for faster builds
+- `npm run dev` - Start development server with Turbopack
 - `npm run build` - Build production application
 - `npm run start` - Start production server
 - `npm run lint` - Run Next.js linting
-- `npm run test` - Run Vitest tests
+- `npm run test` - Run all Vitest tests in watch mode
 - `npm run test:ui` - Run tests with UI interface
+- `npx vitest run src/components/ui/Button/Button.test.tsx` - Run a single test file
 
 ## Architecture Overview
 
@@ -73,6 +74,9 @@ src/
 - Component testing follows React Testing Library patterns
 - HTML sanitization is critical for security when displaying CMS content
 
-- when making new page components, always add a link to that page in the header. Only do this for page components, not UI or other drop-in components.
+- When making new page components, always add a link to that page in the header (in `src/app/layout.tsx`). Only do this for page components, not UI or other drop-in components.
+- Use Context7 MCP to check up-to-date docs when implementing new libraries or frameworks.
 
-- Use Context7 to check up-to-date docs when needed for implementing new libraries or frameworks, or adding features using them.
+## Custom Slash Commands
+
+- `/merged` - Clean up after PR merge: switches to main, pulls changes, and deletes the merged branch
